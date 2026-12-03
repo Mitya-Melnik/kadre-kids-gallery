@@ -1,0 +1,9 @@
+# Семейное направление и акция 2027 — первый изолированный прототип
+Base: bc94d2454e52b9b077a930e61e735c123c7ff84b. No publish. Source: пользовательское ТЗ от 3 декабря 2026.
+- /family 12 900 ₽, /gift 9 900 ₽ while campaign booking is active. Sessions Jan 1–Feb 28 inclusive; December QR scans can enquire in advance. Moscow time. Expiry falls back to regular offer; UTM is attribution, not campaign eligibility.
+- As a conservative interpretation of the gift wording in sections 5/7, gifts are included by certificate, not promised free on /family. Confirm before publishing.
+- All portfolio placeholders are conspicuously labeled; noindex on both pages pending approved original photographs, gift photos, photographer photo and final product terms. Do not deploy this preview.
+- Shared price config also validates campaign on API; existing family pipeline ID is reused, not confirmed in live amoCRM. Lead price, tags and note carry campaign/nominal/partner; existing familyPackage field. Current API's rate limit and honeypot remain; existing contact search now checks all phone values. Client prevents double-click, but server-level idempotency across network retries, concurrent dedup and tasks/automation remain to implement or verify before release.
+- Remaining: real visual media, confirm duration/count/delivery/deposit/clothing/gallery/book, confirm regular gift, verify analytics goals and consent (incl Webvisor form masking), mobile consent overlay/sticky, test form using mock CRM, inspect/confirm actual CRM stages, ensure privacy/consent covers new campaign, accessibility & visual QA, publish only after approval. No real leads. QR after public route and CRM test.
+- Existing routes, menu, desktop designs and photos untouched. No link from home until release approval; /family and /gift accessible by direct route in preview. 
+- Tests: node --test scripts/test-family-offers.mjs. Build npm ci && npm run build. No deploy.
