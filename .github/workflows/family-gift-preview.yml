@@ -21,6 +21,7 @@ jobs:
           npm ci --no-audit --no-fund
           node --test scripts/test-family-offers.mjs
           node --check server/index.mjs
+          node scripts/fetch-family-demo-images.mjs
           npm run build
       - name: Capture browser previews
         run: |
@@ -52,7 +53,12 @@ jobs:
                   assert page.locator(".family-price strong").first.inner_text().replace("\u00a0"," ").replace("\u202f"," ") in ("9 900 ₽","12 900 ₽")
                   assert page.locator("body").evaluate("e => e.scrollWidth")<=width+1
                   assert not errors,errors
+                  for img in page.locator(".family-demo-photo img, .family-object img").all():
+                    img.evaluate("el => el.loading = 'eager'")
+                  page.wait_for_function("Array.from(document.querySelectorAll('.family-demo-photo img, .family-object img')).every(i=>i.complete&&i.naturalWidth>0)", timeout=25000)
                 page.screenshot(path=str(dest/((route.strip("/") or "home")+"-"+str(width)+".png")),full_page=True,animations="disabled")
+                if route!="/" and width in [390,1440]:
+                  page.screenshot(path=str(dest/(route.strip("/")+"-hero-"+str(width)+".png")),animations="disabled")
                 report.append({"route":route,"width":width,"errors":errors})
                 ctx.close()
             browser.close()

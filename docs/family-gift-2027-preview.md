@@ -7,3 +7,6 @@ Base: bc94d2454e52b9b077a930e61e735c123c7ff84b. No publish. Source: пользо
 - Remaining: real visual media, confirm duration/count/delivery/deposit/clothing/gallery/book, confirm regular gift, verify analytics goals and consent (incl Webvisor form masking), mobile consent overlay/sticky, test form using mock CRM, inspect/confirm actual CRM stages, ensure privacy/consent covers new campaign, accessibility & visual QA, publish only after approval. No real leads. QR after public route and CRM test.
 - Existing routes, menu, desktop designs and photos untouched. No link from home until release approval; /family and /gift accessible by direct route in preview. 
 - Tests: node --test scripts/test-family-offers.mjs. Build npm ci && npm run build. No deploy.
+
+## Demo photography update
+Pexels sample images under Pexels license; not company portfolio and not final publishable content. Sources and authors recorded in docs/family-preview-sources.json. Run node scripts/fetch-family-demo-images.mjs before preview build (network required). Images generated into untracked public/family-preview. No external image calls during browser preview. Photo product visuals are CSS mockups using sample photos, not confirmed book construction or finish. Owner portrait remains a placeholder to avoid identity misrepresentation. Do not deploy demo assets.
