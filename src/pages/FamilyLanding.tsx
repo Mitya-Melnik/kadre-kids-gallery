@@ -48,16 +48,15 @@ export default function FamilyLanding({gift=false}:{gift?:boolean}){
    <section className="gift-intro" aria-labelledby="gift-title">
     <p className="gift-eyebrow">{promo?"Ваш новогодний сертификат":"Семейная история · Санкт-Петербург"}</p>
     <h1 id="gift-title">{promo?<><span>{rub(offer.nominal)}</span> на семейную<br className="gift-desktop-break"/> фотосессию</>:"Самое ценное — быть вместе"}</h1>
-    {promo?<div ref={giftsRef} className="gift-bonus"><strong>+ подарок на выбор</strong><p>Холст 30 × 45 см или семейная фотокнига</p></div>:<p className="gift-ended">{offer.phase==="ended"?"Новогодняя акция завершилась. Запишитесь на семейную съёмку по обычной цене.":"Новогодняя акция ещё не началась. Пока можно записаться на семейную съёмку по обычной цене."}</p>}
+    {promo?<div ref={giftsRef} className="gift-bonus"><strong>+ подарок на выбор</strong><p>Картинка на холсте 30 × 45 см или семейная фотокнига</p></div>:<p className="gift-ended">{offer.phase==="ended"?"Новогодняя акция завершилась. Запишитесь на семейную съёмку по обычной цене.":"Новогодняя акция ещё не началась. Пока можно записаться на семейную съёмку по обычной цене."}</p>}
     <div className="gift-total"><p>{promo?"Фотосессия со скидкой":"Стоимость фотосессии"}</p><div className="family-price"><strong>{rub(offer.price)}</strong>{promo&&<span>вместо <del>{rub(offer.product.price)}</del></span>}</div><p>Аренда студии включена</p></div>
    </section>
    <section id="family-cta" className="gift-application" aria-label="Заявка по сертификату">{leadForm}</section>
    {promo&&<p className="gift-dates">Съёмки с 1 января по 28 февраля 2027.<br/>Предварительная запись обязательна.</p>}
-   <figure className="gift-memory"><img src={demoPhoto("hero")} alt="Иллюстрация семейной съёмки: родители с детьми в уютной студии" width="1536" height="1024" loading="lazy" decoding="async"/><figcaption>ИИ-иллюстрация настроения съёмки</figcaption></figure>
+   <figure className="gift-memory"><img src={demoPhoto("hero")} alt="Иллюстрация семейной съёмки: родители с детьми в уютной студии" width="1536" height="1024" loading="lazy" decoding="async"/></figure>
    <section className="gift-details" aria-label="Подробности предложения">
     {promo&&<details><summary>Условия сертификата</summary><p>Номинал 3 000 ₽ применяется при оплате семейной фотосессии стоимостью 12 900 ₽. К оплате — 9 900 ₽. Один сертификат на семью, один подарок на выбор. Не суммируется с другими акциями и не обменивается на деньги.</p><p>Съёмки с 01.01.2027 по 28.02.2027 включительно. Комплектацию фотокниги согласуем до бронирования, подарок выберете после съёмки.</p></details>}
     <details><summary>Что входит и как записаться?</summary><p>Семейная фотосъёмка в студии или на прогулке по одинаковой цене. Аренда студии включена, бабушки и дедушки могут участвовать без доплаты.</p><p>После заявки свяжемся с вами, обсудим формат и подберём дату. Длительность съёмки, количество фотографий и срок их готовности согласуем до бронирования.</p></details>
-    <a className="gift-more" href="/family">Подробнее о семейной фотосессии <span aria-hidden="true">↗</span></a>
    </section>
    <footer className="gift-footer"><span>Дети в кадре · Санкт-Петербург</span><a href={contacts.phone.href}>{contacts.phone.display}</a><div><a href="/privacy">Политика обработки данных</a><a href="/personal-data-consent">Согласие на обработку данных</a></div></footer>
   </main>

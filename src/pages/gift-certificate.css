@@ -86,5 +86,6 @@
   .gift-eyebrow { display: none; }
   .gift-page h1 { font-size: 23px; }
   .gift-bonus { margin-top: 4px; }
-  .gift-total { margin-block: 7px; padding-block: 4px; }
+  .gift-total { margin-block: 3px; padding-block: 4px; }
+  .gift-page .gift-form { gap: 6px; }
 }
