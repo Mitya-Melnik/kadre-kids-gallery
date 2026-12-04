@@ -3,3 +3,9 @@ node_modules
 .gitignore
 .vscode
 dist
+
+.env
+.env.*
+.preview-local.mjs
+public/family-preview
+docs/gift-new-photos.jpg

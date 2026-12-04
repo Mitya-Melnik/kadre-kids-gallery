@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hero",
+    "source": "https://www.pexels.com/photo/photo-of-a-happy-and-loving-family-4008796/",
+    "author": "Elina Fairytale",
+    "label": "Семья вместе",
+    "url": "https://images.pexels.com/photos/4008796/pexels-photo-4008796.jpeg?auto=compress&cs=tinysrgb&w=1500"
+  },
+  {
+    "id": "mother",
+    "source": "https://www.pexels.com/photo/portrait-of-a-mother-and-daughter-together-3893723/",
+    "author": "Elina Fairytale",
+    "label": "Мама и ребёнок",
+    "url": "https://images.pexels.com/photos/3893723/pexels-photo-3893723.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  },
+  {
+    "id": "father",
+    "source": "https://www.pexels.com/photo/photo-of-kids-playing-with-their-dad-3807212/",
+    "author": "Elina Fairytale",
+    "label": "Папа с детьми",
+    "url": "https://images.pexels.com/photos/3807212/pexels-photo-3807212.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  },
+  {
+    "id": "siblings",
+    "source": "https://www.pexels.com/photo/woman-playing-with-her-kids-3806962/",
+    "author": "Elina Fairytale",
+    "label": "Братья и сёстры",
+    "url": "https://images.pexels.com/photos/3806962/pexels-photo-3806962.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  },
+  {
+    "id": "moments",
+    "source": "https://www.pexels.com/photo/a-family-bonding-at-home-7220920/",
+    "author": "Pavel Danilyuk",
+    "label": "Живые эмоции",
+    "url": "https://images.pexels.com/photos/7220920/pexels-photo-7220920.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  },
+  {
+    "id": "generations",
+    "source": "https://www.pexels.com/photo/family-portrait-with-grandmother-and-grandchildren-39826649/",
+    "author": "Inês Pavão",
+    "label": "История поколений",
+    "url": "https://images.pexels.com/photos/39826649/pexels-photo-39826649.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  },
+  {
+    "id": "studio",
+    "source": "https://www.pexels.com/photo/happy-family-portrait-with-parents-and-children-35858303/",
+    "author": "Eric Moura",
+    "label": "Семейный портрет",
+    "url": "https://images.pexels.com/photos/35858303/pexels-photo-35858303.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  },
+  {
+    "id": "walk",
+    "source": "https://www.pexels.com/photo/happy-family-spending-time-with-each-other-7978530/",
+    "author": "Kindel Media",
+    "label": "На прогулке",
+    "url": "https://images.pexels.com/photos/7978530/pexels-photo-7978530.jpeg?auto=compress&cs=tinysrgb&w=1100"
+  }
+]

@@ -25,3 +25,10 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Temporary demonstration assets
+/public/family-preview/
+
+# Local-only preview runner and review capture
+/.preview-local.mjs
+/docs/gift-new-photos.jpg

@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { getFamilyOffer } from "./family-offers.mjs";
 
 const config = {
   port: Number(process.env.PORT || 8787),
@@ -87,12 +88,12 @@ const amoRequest = async (path, options = {}) => {
 
 const phoneFromContact = (contact) => {
   const phoneField = (contact.custom_fields_values || []).find((field) => field.field_code === "PHONE");
-  return normalizePhone(phoneField?.values?.[0]?.value);
+  return (phoneField?.values || []).map(v => normalizePhone(v.value));
 };
 
 const findOrCreateContact = async ({ name, phone }) => {
   const result = await amoRequest(`/api/v4/contacts?query=${encodeURIComponent(phone)}&limit=20`);
-  const exact = (result?._embedded?.contacts || []).find((contact) => phoneFromContact(contact) === phone);
+  const exact = (result?._embedded?.contacts || []).find((contact) => phoneFromContact(contact).includes(phone));
   if (exact) return exact.id;
 
   const created = await amoRequest("/api/v4/contacts", {
@@ -108,7 +109,7 @@ const findOrCreateContact = async ({ name, phone }) => {
 const createLead = async (lead) => {
   const isFamily = lead.direction === "family";
   const pipelineId = isFamily ? config.familyPipelineId : lead.direction === "album" ? config.albumPipelineId : config.photoDayPipelineId;
-  const product = isFamily ? "Семейная съёмка" : lead.direction === "album" ? "Выпускные альбомы" : "Фотодень";
+  const product = isFamily ? (lead.offer?.product.title || "Семейная съёмка") : lead.direction === "album" ? "Выпускные альбомы" : "Фотодень";
   const audience = lead.audience === "school" ? "Школа" : "Детский сад";
   const schoolLevelLabel = lead.schoolLevel === "grade4" ? "4 класс" : lead.schoolLevel === "grade9_11" ? "9–11 классы" : "";
   const contactId = await findOrCreateContact(lead);
@@ -138,12 +139,13 @@ const createLead = async (lead) => {
     body: JSON.stringify([{
       name: `${product} — ${isFamily ? lead.name : lead.institution}`,
       pipeline_id: pipelineId,
+      ...(isFamily && lead.offer ? {price: lead.offer.price} : {}),
       custom_fields_values: customFields,
       _embedded: {
         contacts: [{ id: contactId, is_main: true }],
         tags: [
           { name: "Заявка с сайта" },
-          ...(isFamily ? [{ name: "Семейная съёмка" }] : []),
+          ...(isFamily ? [{ name: "Семейная съёмка" }, {name:"family"}, ...(lead.offer?.campaign?.tags || []).map(name=>({name}))] : []),
           ...(schoolLevelLabel ? [{ name: schoolLevelLabel }] : []),
         ],
       },
@@ -157,6 +159,7 @@ const createLead = async (lead) => {
       ? [
           lead.familyAges ? `Возраст детей: ${lead.familyAges}` : "Возраст детей: не указан",
           lead.familyPackage ? `Выбранный пакет: ${lead.familyPackage}` : "Выбранный пакет: не указан",
+          ...(lead.offer ? [`Обычная стоимость: ${lead.offer.product.price} ₽`, `Номинал сертификата: ${lead.offer.nominal} ₽`, `Стоимость предложения: ${lead.offer.price} ₽`, `Кампания: ${lead.offer.campaign?.id || "нет"}`, `Партнёр: ${lead.offer.campaign?.partner || "нет"}`, "Заявка на консультацию, не подтверждённое бронирование"] : []),
         ]
       : [
           `Учреждение: ${audience} — ${lead.institution}`,
@@ -227,6 +230,13 @@ const server = createServer(async (req, res) => {
 
     if (!lead.name || !lead.phone || (lead.direction !== "family" && !lead.institution) || !lead.consent.given || !lead.consent.givenAt) {
       return json(res, 400, { ok: false, error: "validation" });
+    }
+    if (lead.direction === "family") {
+      let path; try { const page = new URL(lead.page); if(page.origin !== "https://detivkadre.spb.ru" && page.origin !== "https://www.detivkadre.spb.ru" && !config.allowedOrigins.has(page.origin)) throw Error(); path = page.pathname; } catch { return json(res,400,{ok:false,error:"page"}); }
+      if (!["/family","/gift"].includes(path)) return json(res,400,{ok:false,error:"page"});
+      lead.offer = getFamilyOffer(path);
+      if ((lead.offer.campaign?.id || "") !== clean(body.campaignId,80)) return json(res,409,{ok:false,error:"offer_changed"});
+      lead.familyPackage = lead.offer.product.title;
     }
     if (!config.amoToken) return json(res, 503, { ok: false, error: "not_configured" });
 

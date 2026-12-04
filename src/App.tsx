@@ -13,6 +13,8 @@ import ScrollToTopOnRouteChange from "./components/ScrollToTopOnRouteChange";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import PersonalDataConsent from "./pages/PersonalDataConsent";
 import AnalyticsConsent from "./components/AnalyticsConsent";
+import FamilyLanding from "./pages/FamilyLanding";
+import { EntryTracking } from "@/lib/familyTracking";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +26,7 @@ const App = () => {
       <Sonner />
       <BrowserRouter>
         <AnalyticsConsent />
+        <EntryTracking />
         <ScrollToTopOnRouteChange />
         <Routes>
           <Route path="/" element={<Index />} />
@@ -32,6 +35,8 @@ const App = () => {
           <Route path="/school/4" element={<SchoolGrade4 />} />
           <Route path="/school/9-11" element={<School />} />
           <Route path="/school" element={<School />} />
+          <Route path="/family" element={<FamilyLanding />} />
+          <Route path="/gift" element={<FamilyLanding gift />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/personal-data-consent" element={<PersonalDataConsent />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
