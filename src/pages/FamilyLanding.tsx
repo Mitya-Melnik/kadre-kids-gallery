@@ -49,7 +49,7 @@ export default function FamilyLanding({gift=false}:{gift?:boolean}){
     <p className="gift-eyebrow">{promo?"Ваш новогодний сертификат":"Семейная история · Санкт-Петербург"}</p>
     <h1 id="gift-title">{promo?<><span>{rub(offer.nominal)}</span> на семейную<br className="gift-desktop-break"/> фотосессию</>:"Самое ценное — быть вместе"}</h1>
     {promo?<div ref={giftsRef} className="gift-bonus"><strong>+ подарок на выбор</strong><p>Холст 30 × 45 см или семейная фотокнига</p></div>:<p className="gift-ended">{offer.phase==="ended"?"Новогодняя акция завершилась. Запишитесь на семейную съёмку по обычной цене.":"Новогодняя акция ещё не началась. Пока можно записаться на семейную съёмку по обычной цене."}</p>}
-    <div className="gift-total"><p>{promo?"К оплате по сертификату":"Стоимость фотосессии"}</p><div className="family-price"><strong>{rub(offer.price)}</strong>{promo&&<span>вместо <del>{rub(offer.product.price)}</del></span>}</div><p>Аренда студии включена</p></div>
+    <div className="gift-total"><p>{promo?"Фотосессия со скидкой":"Стоимость фотосессии"}</p><div className="family-price"><strong>{rub(offer.price)}</strong>{promo&&<span>вместо <del>{rub(offer.product.price)}</del></span>}</div><p>Аренда студии включена</p></div>
    </section>
    <section id="family-cta" className="gift-application" aria-label="Заявка по сертификату">{leadForm}</section>
    {promo&&<p className="gift-dates">Съёмки с 1 января по 28 февраля 2027.<br/>Предварительная запись обязательна.</p>}

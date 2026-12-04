@@ -25,7 +25,6 @@ const App = () => {
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AnalyticsConsent />
         <EntryTracking />
         <ScrollToTopOnRouteChange />
         <Routes>
@@ -42,6 +41,7 @@ const App = () => {
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <AnalyticsConsent />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
