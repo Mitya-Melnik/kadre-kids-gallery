@@ -8,7 +8,8 @@ type Consent = "accepted" | "declined" | null;
 
 const AnalyticsConsent = () => {
   const location = useLocation();
-  const kindergartenMobile = ["/kindergarten", "/school/4", "/school/9-11"].includes(location.pathname);
+  const giftCertificate = location.pathname === "/gift";
+  const kindergartenMobile = ["/kindergarten", "/school/4", "/school/9-11", "/gift"].includes(location.pathname);
   const [consent, setConsent] = useState<Consent>(null);
   const [isReady, setIsReady] = useState(false);
   const previousPage = useRef(`${window.location.pathname}${window.location.search}`);
@@ -52,7 +53,7 @@ const AnalyticsConsent = () => {
   if (!isReady || consent) return null;
 
   return (
-    <aside className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur md:bottom-5 md:p-5" aria-label="Настройки аналитики">
+    <aside className={`${giftCertificate ? "relative my-6 w-[calc(100%-32px)]" : "fixed inset-x-3 bottom-3 md:bottom-5"} z-[100] mx-auto max-w-3xl rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur md:p-5`} aria-label="Настройки аналитики">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p className="text-sm leading-relaxed text-muted-foreground">
           Мы используем Яндекс Метрику, чтобы понимать, как улучшать сайт. Аналитика включится только с вашего согласия. Подробнее — в{" "}

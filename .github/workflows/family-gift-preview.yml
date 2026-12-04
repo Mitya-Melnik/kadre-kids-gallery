@@ -1,7 +1,7 @@
 name: Family gift preview (no deploy)
 on:
   push:
-    branches: [feature/family-gift-2027]
+    branches: [feature/family-gift-2027, codex/gift-short-certificate]
 permissions:
   contents: read
 jobs:
@@ -47,7 +47,13 @@ jobs:
                 page.goto(base+route,wait_until="networkidle")
                 page.wait_for_timeout(500)
                 if route!="/":
-                  assert page.locator("h1").inner_text()=="Самое ценное — быть вместе."
+                  if route=="/family":
+                    assert page.locator("h1").inner_text()=="Самое ценное — быть вместе."
+                  else:
+                    assert page.locator(".gift-intro h1").count()==1
+                    assert page.locator(".gift-form").bounding_box()["y"]<620
+                    assert page.locator(".family-sticky").count()==0
+                    assert page.locator(".gift-memory").bounding_box()["y"]>page.locator(".gift-form").bounding_box()["y"]
                   assert page.locator(".family-form input[type=tel]").count()==1
                   assert page.locator(".family-form input[required]").count()==3
                   assert page.locator(".family-price strong").first.inner_text().replace("\u00a0"," ").replace("\u202f"," ") in ("9 900 ₽","12 900 ₽")
