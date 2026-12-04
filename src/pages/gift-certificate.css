@@ -44,14 +44,47 @@
 .gift-footer > a { color: #493c34; font-size: 15px; }
 .gift-footer div { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 14px; font-size: 10px; margin-top: 4px; }
 .gift-footer div a { text-decoration: underline; }
+/* Keep the offer, fields, consent and CTA together on the first mobile screen. */
+@media (max-width: 767px) {
+  .gift-shell { padding: 14px 18px 24px; }
+  .gift-brand { gap: 2px; margin-bottom: 12px; }
+  .gift-brand img { width: 100px; }
+  .gift-brand span { font-size: 10px; }
+  .gift-eyebrow { font-size: 10px; margin-bottom: 6px; }
+  .gift-page h1 { font-size: 25px; line-height: 1.14; }
+  .gift-bonus { margin-top: 7px; }
+  .gift-bonus strong { font-size: 17px; }
+  .gift-bonus p { font-size: 13px; margin-top: 1px; }
+  .gift-total { margin: 11px 0; padding: 7px 8px; }
+  .gift-total p { font-size: 12px; }
+  .gift-total .family-price { margin: 2px 0; }
+  .gift-total .family-price strong { font-size: 26px; }
+  .gift-page .gift-form { gap: 9px; }
+  .gift-form > label:not(.family-consent) { font-size: 12px; gap: 3px; }
+  .gift-form input:not([type=checkbox]) { min-height: 46px; padding: 10px 13px; }
+  .gift-form .family-consent { font-size: 12px; line-height: 1.35; gap: 8px; }
+  .gift-form .family-button { min-height: 48px; padding-block: 11px; }
+  .gift-form .family-note { font-size: 11px; line-height: 1.4; }
+  .gift-dates { font-size: 11px; line-height: 1.4; margin: 9px 0 16px; }
+}
 @media (max-width: 374px) {
-  .gift-shell { padding-inline: 16px; padding-top: 20px; }
-  .gift-brand { margin-bottom: 18px; }
-  .gift-brand img { width: 128px; }
-  .gift-bonus p { font-size: 13px; }
+  .gift-shell { padding-inline: 14px; padding-top: 10px; }
+  .gift-brand { margin-bottom: 8px; }
+  .gift-brand img { width: 90px; }
+  .gift-page h1 { font-size: 23px; }
+  .gift-bonus p { font-size: 12px; }
   .gift-desktop-break { display: none; }
 }
 @media (min-width: 768px) {
   .gift-shell { padding-top: 40px; }
   .gift-brand { margin-bottom: 28px; }
+}
+@media (max-width: 767px) and (max-height: 650px) {
+  .gift-shell { padding-top: 10px; }
+  .gift-brand { flex-direction: row; justify-content: center; gap: 10px; margin-bottom: 8px; }
+  .gift-brand img { width: 64px; }
+  .gift-eyebrow { display: none; }
+  .gift-page h1 { font-size: 23px; }
+  .gift-bonus { margin-top: 4px; }
+  .gift-total { margin-block: 7px; padding-block: 4px; }
 }
