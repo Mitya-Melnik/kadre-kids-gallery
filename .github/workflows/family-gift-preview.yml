@@ -19,9 +19,8 @@ jobs:
       - name: Build and verify offer rules
         run: |
           npm ci --no-audit --no-fund
-          node --test scripts/test-family-offers.mjs
+          node --test scripts/test-family-offers.mjs scripts/test-family-enquiry.mjs
           node --check server/index.mjs
-          node scripts/fetch-family-demo-images.mjs
           npm run build
       - name: Capture browser previews
         run: |
@@ -29,7 +28,7 @@ jobs:
           python -m playwright install chromium
           npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/family-preview.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
-          cp -r public/family-preview /tmp/family-demo-assets
+          cp -r public/family-editorial /tmp/family-demo-assets
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           import json, pathlib
@@ -54,15 +53,15 @@ jobs:
                   assert page.locator(".family-price strong").first.inner_text().replace("\u00a0"," ").replace("\u202f"," ") in ("9 900 ₽","12 900 ₽")
                   assert page.locator("body").evaluate("e => e.scrollWidth")<=width+1
                   assert not errors,errors
-                  for img in page.locator(".family-demo-photo img, .family-object img").all():
+                  for img in page.locator(".family-demo-photo img, .family-product-photo img").all():
                     img.evaluate("async el => { el.loading='eager'; el.decoding='sync'; await el.decode(); }")
-                  for img in page.locator(".family-scene img, .family-object img").all():
+                  for img in page.locator(".family-scene img, .family-product-photo img").all():
                     img.scroll_into_view_if_needed()
                     page.wait_for_timeout(120)
                   page.evaluate("window.scrollTo(0,0)")
                   page.wait_for_timeout(600)
                   assert page.locator(".family-sticky").count()==0
-                  page.wait_for_function("Array.from(document.querySelectorAll('.family-demo-photo img, .family-object img')).every(i=>i.complete&&i.naturalWidth>0)", timeout=25000)
+                  page.wait_for_function("Array.from(document.querySelectorAll('.family-demo-photo img, .family-product-photo img')).every(i=>i.complete&&i.naturalWidth>0)", timeout=25000)
                 page.screenshot(path=str(dest/((route.strip("/") or "home")+"-"+str(width)+".png")),full_page=True,animations="disabled")
                 if route!="/" and width in [390,1440]:
                   page.screenshot(path=str(dest/(route.strip("/")+"-hero-"+str(width)+".png")),animations="disabled")

@@ -1,0 +1,57 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-12-03",
+  "status": "AI-generated demonstration imagery, not company portfolio",
+  "assets": [
+    {
+      "id": "studio",
+      "prompt": "Generate a single photorealistic professional family photography image for a Russian family studio website. Fictional people of Slavic / Eastern European appearance as specifically requested, fair natural skin, believable varied facial features, natural skin texture, relaxed genuine affection, tasteful cream, oatmeal, ivory and soft taupe clothes. Premium editorial family portrait, soft window light, restrained warm color grading, no plastic skin, no excessive orange, no text, no watermark, no collage. Carefully correct anatomy and hands. All faces fully visible within central 70% of image with generous cropping room. Landscape 3:2 photograph. Mother with shoulder-length dark blonde hair, father with light brown hair and short stubble, daughter age 6 and son age 3 sitting close on a cream sofa in an airy off-white studio. Parents leaning gently toward laughing children, natural joyful moment. Understated pale wall and linen curtains. Framing waist-up with enough room above heads. A sophisticated warm family portrait like a real professional photo shoot.",
+      "source": "exec-f928d8b4-23a9-4c6f-8262-af52333a84a8.png"
+    },
+    {
+      "id": "hero",
+      "prompt": "Generate a single photorealistic professional family photography image for a Russian family studio website. Fictional people of Slavic / Eastern European appearance as specifically requested, fair natural skin, believable varied facial features, natural skin texture, relaxed genuine affection, tasteful cream, oatmeal, ivory and soft taupe clothes. Premium editorial family portrait, soft window light, restrained warm color grading, no plastic skin, no excessive orange, no text, no watermark, no collage. Carefully correct anatomy and hands. All faces fully visible within central 70% of image with generous cropping room. Landscape 3:2 photograph. Cozy winter holiday studio scene: mother and father with two children aged 4 and 7 sitting close on an ivory quilt, looking affectionately at each other. Oatmeal knitted sweaters. Warm fairy lights and very subtle evergreen branches in soft focus, creamy fabric backdrop, intimate authentic laughter. No exaggerated decorations. Keep all four people comfortably inside frame.",
+      "source": "exec-cdb0697b-1205-4b1b-bbeb-cb31511d2618.png"
+    },
+    {
+      "id": "mother",
+      "prompt": "Generate a single photorealistic professional family photography image for a Russian family studio website. Fictional people of Slavic / Eastern European appearance as specifically requested, fair natural skin, believable varied facial features, natural skin texture, relaxed genuine affection, tasteful cream, oatmeal, ivory and soft taupe clothes. Premium editorial family portrait, soft window light, restrained warm color grading, no plastic skin, no excessive orange, no text, no watermark, no collage. Carefully correct anatomy and hands. All faces fully visible within central 70% of image with generous cropping room. Portrait 4:5 photograph. Tender close portrait of a mother with long dark-blonde hair embracing her 3-year-old light-brown-haired son in an ivory knitted sweater, mother in modest cream linen blouse. She tilts forehead toward his head, boy has a gentle open-eyed smile. Bright ivory studio, fine detail and soft side window lighting. Both heads fully inside composition.",
+      "source": "exec-69298e05-92ee-4941-9ef6-05de7828e4f0.png"
+    },
+    {
+      "id": "father",
+      "prompt": "Single photorealistic professional family photo for a premium Russian family photography website. Fictional people of Slavic / Eastern European appearance, fair natural skin, authentic facial features, natural skin texture and candid affection. Soft luminous light, cream/oatmeal/ivory palette, fine knit and linen textures, restrained warm grading, realistic anatomy. No text, no watermark, no collage. Square composition, generous breathing room around heads, all faces in central 65% for safe crops. Father age 35 with short ash-brown hair and light stubble holding his laughing 4-year-old blonde daughter close, cheek to cheek. Both wear ivory knit sweaters, pale studio backdrop and linen curtain, delightful playful father-daughter portrait, soft window light, relaxed genuine smiles.",
+      "source": "exec-273e231a-b5c8-4174-b76a-a3a3287f5b23.png"
+    },
+    {
+      "id": "siblings",
+      "prompt": "Single photorealistic professional family photo for a premium Russian family photography website. Fictional people of Slavic / Eastern European appearance, fair natural skin, authentic facial features, natural skin texture and candid affection. Soft luminous light, cream/oatmeal/ivory palette, fine knit and linen textures, restrained warm grading, realistic anatomy. No text, no watermark, no collage. Square composition, generous breathing room around heads, all faces in central 65% for safe crops. A boy age 7 with light brown hair and his sister age 4 with shoulder-length blonde hair sitting side by side on an ivory upholstered bench, looking at each other and laughing. Oatmeal and cream knit clothes. Airy natural-light studio, off-white wall, candid sibling connection. Hands resting naturally on their own laps.",
+      "source": "exec-0e7427ec-2866-46ec-8075-1f5252baa9ea.png"
+    },
+    {
+      "id": "generations",
+      "prompt": "Single photorealistic professional family photo for a premium Russian family photography website. Fictional people of Slavic / Eastern European appearance, fair natural skin, authentic facial features, natural skin texture and candid affection. Soft luminous light, cream/oatmeal/ivory palette, fine knit and linen textures, restrained warm grading, realistic anatomy. No text, no watermark, no collage. Square composition, generous breathing room around heads, all faces in central 65% for safe crops. Three generations of ONE family: exactly six people, grandfather age 67 with silver hair, grandmother age 64 with silver bob, mother age 34, father age 37, girl age 6, boy age 4. Grandparents seated on a cream sofa with grandchildren, parents immediately behind leaning toward them. Elegant bright studio with pale classic wall moldings. Varied realistic faces, gentle natural smiles. Composition contains complete heads with large headroom and generous side margins; no people at frame edges.",
+      "source": "exec-05ef4dfa-d542-4a17-8042-1dd14607975b.png"
+    },
+    {
+      "id": "walk",
+      "prompt": "Single photorealistic professional family photo for a premium Russian family photography website. Fictional people of Slavic / Eastern European appearance, fair natural skin, authentic facial features, natural skin texture and candid affection. Soft luminous light, cream/oatmeal/ivory palette, fine knit and linen textures, restrained warm grading, realistic anatomy. No text, no watermark, no collage. Square composition, generous breathing room around heads, all faces in central 65% for safe crops. Mother, father, daughter age 7 and son age 4 close together in a snow-covered Saint Petersburg park, warm embraces and genuine laughter. Cream puffer coats and wool scarves, father in charcoal wool coat, one muted caramel hat. Snowy trees softly blurred, fine falling snow, flattering winter daylight, elegant cozy winter family portrait. Waist-up group compact in center with space around.",
+      "source": "exec-af998c74-c1dc-46be-af14-e80f6bbf7058.png"
+    },
+    {
+      "id": "moments",
+      "prompt": "Single photorealistic professional portrait, square composition. A silver-haired grandfather of Slavic Eastern European appearance in an ivory linen shirt affectionately touches his forehead to his laughing blonde granddaughter age 4, holding her safely in his arms. Fictional people, natural fair skin texture and age lines, visible loving eyes, genuine candid joy. Cream knit child's sweater. Luminous cream photography studio with soft window light, restrained premium warm-neutral grading. Heads entirely within central 70% with room above, no cut-off hair. Correct natural anatomy and hands. No text, no watermark, no collage.",
+      "source": "exec-d7a3ed5c-ad50-4130-b5b8-6d809f72d221.png"
+    },
+    {
+      "id": "canvas",
+      "prompt": "Use case product-mockup. A single photorealistic premium interior product photograph for a family photography website, landscape 3:2. An actual modest-sized 30x45 cm portrait-orientation frameless gallery-wrapped canvas hanging on a warm ivory plaster wall above a narrow natural oak console. The canvas has a beautiful printed professional photograph of a fictional Slavic Eastern European mother, father and two children cuddling, cream knit outfits, fair natural skin, gentle natural laughter, softly lit neutral studio. Realistic small canvas scale relative to console, visible 2cm wrapped edge and soft wall shadow, tasteful ceramic vase with eucalyptus and two plain books on console. Soft afternoon window light and warm natural materials, refined cream/oak palette, exquisite lifelike detail, straight clean perspective. No captions, lettering, branding or watermark. The canvas and its whole photo clearly visible and central, room around all edges.",
+      "source": "exec-2bb9b641-0a10-433c-ace4-68b5e5663c15.png"
+    },
+    {
+      "id": "book",
+      "prompt": "Use case product-mockup. Single photorealistic premium product photograph, landscape 3:2. An open family photo album on a natural oak table beside a sunlit window, viewed obliquely from above. Cream linen hardcover, realistic thick matte pages with elegant generous white margins. On left page one large beautiful professional portrait of a fictional Slavic Eastern European mother embracing her young daughter, on right page two arranged photos showing father with son and a family of four cuddling. Fair natural skin, cream knit and linen clothing, natural tender expressions, matching softly lit airy studio photography. All printed people anatomically correct. Realistic book binding, page thickness and subtle page curve, delicate shadow; a small ceramic vase with airy branches softly blurred beyond the book. Premium cream, oak, oatmeal color palette. Entire open album visible with space around it, occupies 75% of frame. No readable text, no brand, no watermark.",
+      "source": "exec-2705f0ec-9bbe-4ec8-bf7f-f3a7ce2d55cc.png"
+    }
+  ]
+}

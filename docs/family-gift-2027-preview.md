@@ -1,12 +1,14 @@
-# Семейное направление и акция 2027 — первый изолированный прототип
-Base: bc94d2454e52b9b077a930e61e735c123c7ff84b. No publish. Source: пользовательское ТЗ от 3 декабря 2026.
-- /family 12 900 ₽, /gift 9 900 ₽ while campaign booking is active. Sessions Jan 1–Feb 28 inclusive; December QR scans can enquire in advance. Moscow time. Expiry falls back to regular offer; UTM is attribution, not campaign eligibility.
-- As a conservative interpretation of the gift wording in sections 5/7, gifts are included by certificate, not promised free on /family. Confirm before publishing.
-- All portfolio placeholders are conspicuously labeled; noindex on both pages pending approved original photographs, gift photos, photographer photo and final product terms. Do not deploy this preview.
-- Shared price config also validates campaign on API; existing family pipeline ID is reused, not confirmed in live amoCRM. Lead price, tags and note carry campaign/nominal/partner; existing familyPackage field. Current API's rate limit and honeypot remain; existing contact search now checks all phone values. Client prevents double-click, but server-level idempotency across network retries, concurrent dedup and tasks/automation remain to implement or verify before release.
-- Remaining: real visual media, confirm duration/count/delivery/deposit/clothing/gallery/book, confirm regular gift, verify analytics goals and consent (incl Webvisor form masking), mobile consent overlay/sticky, test form using mock CRM, inspect/confirm actual CRM stages, ensure privacy/consent covers new campaign, accessibility & visual QA, publish only after approval. No real leads. QR after public route and CRM test.
-- Existing routes, menu, desktop designs and photos untouched. No link from home until release approval; /family and /gift accessible by direct route in preview. 
-- Tests: node --test scripts/test-family-offers.mjs. Build npm ci && npm run build. No deploy.
+# Семейное направление и акция 2027
 
-## Demo photography update
-Pexels sample images under Pexels license; not company portfolio and not final publishable content. Sources and authors recorded in docs/family-preview-sources.json. Run node scripts/fetch-family-demo-images.mjs before preview build (network required). Images generated into untracked public/family-preview. No external image calls during browser preview. Photo product visuals are CSS mockups using sample photos, not confirmed book construction or finish. Owner portrait remains a placeholder to avoid identity misrepresentation. Do not deploy demo assets.
+Основа: bc94d2454e52b9b077a930e61e735c123c7ff84b. Пользователь одобрил новые изображения и поручил публикацию 4 декабря 2026 года.
+
+- /family: 12 900 ₽. /gift: 9 900 ₽ в период акции. Съёмки 1 января — 28 февраля 2027 включительно; запись открыта с 1 декабря 2026. Часовой пояс Москвы. После завершения акции действует обычное предложение.
+- По сертификату один подарок на выбор: холст 30 × 45 см (обычная цена 3 850 ₽) либо фотокнига. На /family бесплатный подарок не обещается.
+- Одобренные ИИ-изображения включены в public/family-editorial; промпты записаны в family-generated-images.json. На страницах сохраняется явное обозначение ИИ-иллюстраций. Это не портфолио компании. Старые Pexels и локальная заглушка заявок не входят в выпуск.
+- /family доступна для индексации; /gift сохраняет noindex как страница партнёрской акции.
+- Цены и кампания проверяются сервером. Заявки используют существующую семейную воронку, поля, цену, метки и примечание. Старые направления остаются без изменений. Поиск контакта проверяет все номера телефона.
+- Длительность съёмки, количество кадров, сроки выдачи, предоплата и комплектация фотокниги не зафиксированы: сайт предлагает согласовать их до бронирования.
+- Серверная идемпотентность и конкурентная дедупликация не реализованы; это существующее ограничение API. При ошибке CRM сайт не сообщает об успешной заявке.
+- Проверка: 17 тестов коммерческих условий и форм (семейное, альбомное и школьное направления), только локальная тестовая CRM; производственная сборка. Проверка публикации должна включать доступность обеих страниц, изображений и API health без создания боевых заявок.
+- Выпуск требует обновления frontend и API вместе. При обновлении API сохраняются существующие переменные окружения, сеть и настройки контейнера. До переключения нужны резервные копии обоих образов и конфигурации.
+- Навигация главной страницы не изменяется; новые страницы доступны по прямым адресам.

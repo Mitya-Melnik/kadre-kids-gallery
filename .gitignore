@@ -28,3 +28,7 @@ dist-ssr
 
 # Temporary demonstration assets
 /public/family-preview/
+
+# Local-only preview runner and review capture
+/.preview-local.mjs
+/docs/gift-new-photos.jpg
